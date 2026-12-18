@@ -4,6 +4,7 @@
 > until a version is cut.
 
 ## 0.4.0 (tag `v0.4.0` on the merge of the release PR, D-2026-12-18-3)
+- PR #47: Destination weight before the rate conversion, platform-tagged goldens, release 0.4.0 (D-2026-12-18-1 to -4) (2026-12-18)
 
 ### What changed since 0.3.0
 As a user of the package sees it. The paper-odca-des and paper-odca-platoon goldens recorded

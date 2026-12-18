@@ -10,10 +10,13 @@ Resume point. Full detail in `STATUS.md` (top blockquote); shape of the code in 
   have its own curve, `dlc_keeps_destination_k` and `_r0`, default None (D-2026-12-18-2);
   release 0.4.0 prepared as 0.3.0 was (D-2026-12-18-3): `pyproject.toml`, `uv.lock`,
   `.zenodo.json`, CHANGELOG 0.4.0 section naming PR #47 (A-2026-12-18-5).
-- The paper-lc-logistic golden is re-recorded; paper-odca-des and paper-odca-platoon did not move
-  (full-output digests identical) and are left as recorded. Environment finding: in this
-  session's fresh venv 22 of the 30 recorded golden runs of the unchanged `main` fail (every
-  human-heavy run), under every Python of the lock; see A-2026-12-18-3 and STATUS 2026-12-18.
+- Goldens are per platform (D-2026-12-18-4, Kerem: "Run on the Mac, platform-tagged goldens"):
+  each paper folder holds `fingerprint-linux-x86_64.json` (the laptop's recording, the 0.3.0
+  file renamed; paper-lc-logistic's restored from `origin/main`) and
+  `fingerprint-darwin-arm64.json` (recorded on this Mac on the fixed code). The Mac does not
+  reproduce the laptop's numbers (22 of 30 runs differ on the unchanged `main`); the test skips
+  with a notice on a platform without a recording. Every paper number of the paper-lc-logistic
+  revision is restated from Mac runs on 0.4.0. `docs/golden-platforms.md`.
 - 0.3.0 is released: tag `v0.3.0` is at `93be6b4` (the merge of PR #46) and the GitHub release
   `odca-des 0.3.0` was published on 2026-11-09 (checked through the API on 2026-12-18). Not
   checked: that Zenodo lists 0.3.0 under concept 23117203, and that paper-odca-platoon cites
@@ -22,9 +25,9 @@ Resume point. Full detail in `STATUS.md` (top blockquote); shape of the code in 
 **RESUME:** after Kerem's OK, ship this branch (`/putdown`: one PR, CHANGELOG line confirms
 the PR number, merge), then tag `v0.4.0` on the merge commit and publish the GitHub release
 `odca-des 0.4.0`; check Zenodo adds 0.4.0 (and 0.3.0) under concept 23117203. Then
-paper-lc-logistic installs `v0.4.0` and reruns every experiment (its plan D1, D9). Decide
-A-2026-12-18-3 (the goldens and the environment) before the next golden re-record. Still open:
-A-2026-10-03-3 to -5, A-2026-11-05-1, -2, A-2026-12-18-1 to -5.
+paper-lc-logistic installs `v0.4.0` on the Mac and reruns every experiment there (its plan D1,
+D9; D-2026-12-18-4). Still open: A-2026-10-03-3 to -5, A-2026-11-05-1, -2, A-2026-12-18-1, -2,
+-4 to -6.
 
 ## Earlier: release 0.3.0 (2026-11-09)
 - `main` is 0.3.0: `pyproject.toml`, `uv.lock`, `.zenodo.json`; CHANGELOG 0.3.0 section (PR #42

@@ -1,4 +1,9 @@
 {
+ "platform": {
+  "tag": "darwin-arm64",
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
  "runs": {
   "logistic_hdv_seed42": {
    "stats": {

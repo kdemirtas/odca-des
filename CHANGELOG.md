@@ -20,8 +20,14 @@ was re-recorded.
 - The weight may have its own logistic curve: `dlc_keeps_destination_k` and
   `dlc_keeps_destination_r0` on the logistic lane-change config, default None, the driver's own
   `mlc_k` and `mlc_r0` (D-2026-12-18-2).
-- The paper-lc-logistic golden (`tests/golden/paper_lc_logistic/fingerprint.json`) is
-  re-recorded under the fix.
+- Golden recordings are per platform: `tests/golden/<paper>/fingerprint-<system>-<machine>.json`,
+  each naming its platform, Python and numpy; the golden test reads the recording of the platform
+  it runs on and skips with a notice where there is none (D-2026-12-18-4,
+  `docs/golden-platforms.md`). The laptop recordings (`linux-x86_64`) are the 0.3.0 files
+  renamed; all three papers gain a Mac recording (`darwin-arm64`).
+- The paper-lc-logistic golden is re-recorded under the fix on the Mac
+  (`fingerprint-darwin-arm64.json`); its laptop recording is the one of 0.3.0 and is not
+  reproduced by the fixed code.
 
 ## 0.3.0 (tag `v0.3.0` on the merge of the release PR, D-2026-11-09-1)
 - PR #46: Release 0.3.0: version bump, CHANGELOG, .zenodo.json (D-2026-11-09-1) (2026-11-09)

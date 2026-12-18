@@ -3,6 +3,32 @@
 > title and number. A version is a tagged odca-des release (a paper records the tag it ran on at submission). Unreleased work sits under `## Unreleased`
 > until a version is cut.
 
+## 0.4.0 (tag `v0.4.0` on the merge of the release PR, D-2026-12-18-3)
+- PR #47: Destination weight before the rate conversion, platform-tagged goldens, release 0.4.0 (D-2026-12-18-1 to -4) (2026-12-18)
+
+### What changed since 0.3.0
+As a user of the package sees it. The paper-odca-des and paper-odca-platoon goldens recorded
+under 0.2.0 and 0.3.0 still pass unchanged (full-output digests identical before and after over
+their 39 runs, `tests/output_digest.py`); the paper-lc-logistic golden moved with the fix and
+was re-recorded.
+- Fix: with `dlc_keeps_destination` on, the destination weight 1 - P_MLC(r, n + 1) now multiplies
+  the discretionary curve's per-second probability before the rate rule converts it over the
+  exposure, q = 1 - (1 - w p)^x. The weighted probability over a stretch of exposure no longer
+  depends on how often the driver evaluates (it gave 25.0%, 27.1% and 28.9% over one second at
+  one, two and ten evaluations with p = w = 0.5; now 25.0% at every rate), found by Reviewer 1 of
+  paper-lc-logistic (D-2026-12-18-1, `docs/lane-change-rate.md`).
+- The weight may have its own logistic curve: `dlc_keeps_destination_k` and
+  `dlc_keeps_destination_r0` on the logistic lane-change config, default None, the driver's own
+  `mlc_k` and `mlc_r0` (D-2026-12-18-2).
+- Golden recordings are per platform: `tests/golden/<paper>/fingerprint-<system>-<machine>.json`,
+  each naming its platform, Python and numpy; the golden test reads the recording of the platform
+  it runs on and skips with a notice where there is none (D-2026-12-18-4,
+  `docs/golden-platforms.md`). The laptop recordings (`linux-x86_64`) are the 0.3.0 files
+  renamed; all three papers gain a Mac recording (`darwin-arm64`).
+- The paper-lc-logistic golden is re-recorded under the fix on the Mac
+  (`fingerprint-darwin-arm64.json`); its laptop recording is the one of 0.3.0 and is not
+  reproduced by the fixed code.
+
 ## 0.3.0 (tag `v0.3.0` on the merge of the release PR, D-2026-11-09-1)
 - PR #46: Release 0.3.0: version bump, CHANGELOG, .zenodo.json (D-2026-11-09-1) (2026-11-09)
 - PR #45: Platoon formation fixes and ring m-bar count (D-2026-11-08-5 to -7) (2026-11-09)

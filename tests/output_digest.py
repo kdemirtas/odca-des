@@ -29,7 +29,8 @@ GOLDEN_DIR = TESTS_DIR / "golden"
 # config lines of fields the change adds, at their off value: the config echo of a run gains
 # them, nothing else does, so they are left out to compare with a base that lacks the field.
 # Empty this set once the base has the field.
-NEW_FIELDS_AT_DEFAULT = {"ring: false", "missed_exit_laps: 1"}
+NEW_FIELDS_AT_DEFAULT = {"ring: false", "missed_exit_laps: 1",
+                         "dlc_keeps_destination_k: null", "dlc_keeps_destination_r0: null"}
 # platoon statistics the change adds, at the value a run without them would give: left out for
 # the same reason. Empty this dict once the base has the field.
 NEW_STATISTICS_AT_DEFAULT = {"total_joins": 0}

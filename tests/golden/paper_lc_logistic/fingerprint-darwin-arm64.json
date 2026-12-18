@@ -1,0 +1,125 @@
+{
+ "platform": {
+  "tag": "darwin-arm64",
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "runs": {
+  "logistic_hdv_seed42": {
+   "stats": {
+    "av_penetration": 0.0,
+    "avg_cells_held": 7.598436051451152,
+    "avg_delay": 21.95148675782033,
+    "avg_lc_per_km": 0.8383618627304068,
+    "avg_origin_wait": 3.0645718892142573,
+    "avg_travel_time": 145.12674899557882,
+    "num_completed": 264,
+    "num_never_entered": 4,
+    "pct_delayed_20s": 53.03030303030303,
+    "seed": 42,
+    "throughput_per_hour": 3520.0,
+    "total_dlc": 1379,
+    "total_lc": 1985,
+    "total_mlc": 606
+   },
+   "counters": {
+    "av_controller_updates": 0,
+    "cf_evaluations": 49552,
+    "gap_rejections": 19674,
+    "lane_changes": 2001,
+    "lc_patience_failures": 0,
+    "missed_exits": 6,
+    "simpy_events": 2393560,
+    "slowdowns": 4592,
+    "speed_evaluations": 79357
+   }
+  },
+  "logistic_mixed50_seed42": {
+   "stats": {
+    "av_penetration": 0.5,
+    "avg_cells_held": 5.920203327714355,
+    "avg_delay": 11.85937935214947,
+    "avg_lc_per_km": 0.6526799205673103,
+    "avg_origin_wait": 1.0531903555516398,
+    "avg_travel_time": 137.32005211989184,
+    "num_completed": 311,
+    "num_never_entered": 2,
+    "pct_delayed_20s": 15.755627009646304,
+    "seed": 42,
+    "throughput_per_hour": 4146.666666666667,
+    "total_dlc": 1121,
+    "total_lc": 1723,
+    "total_mlc": 602
+   },
+   "counters": {
+    "av_controller_updates": 3000,
+    "cf_evaluations": 258602,
+    "gap_rejections": 9114,
+    "lane_changes": 1739,
+    "lc_patience_failures": 0,
+    "missed_exits": 9,
+    "simpy_events": 2566831,
+    "slowdowns": 3015,
+    "speed_evaluations": 337088
+   }
+  },
+  "mobil_hdv_seed42": {
+   "stats": {
+    "av_penetration": 0.0,
+    "avg_cells_held": 7.751072405356458,
+    "avg_delay": 18.495255952131483,
+    "avg_lc_per_km": 0.541608135374498,
+    "avg_origin_wait": 3.840210254399509,
+    "avg_travel_time": 142.71123228348853,
+    "num_completed": 273,
+    "num_never_entered": 8,
+    "pct_delayed_20s": 42.49084249084249,
+    "seed": 42,
+    "throughput_per_hour": 3640.0,
+    "total_dlc": 654,
+    "total_lc": 1284,
+    "total_mlc": 630
+   },
+   "counters": {
+    "av_controller_updates": 0,
+    "cf_evaluations": 43364,
+    "gap_rejections": 24252,
+    "lane_changes": 1303,
+    "lc_patience_failures": 0,
+    "missed_exits": 9,
+    "simpy_events": 2486581,
+    "slowdowns": 5394,
+    "speed_evaluations": 77569
+   }
+  },
+  "gipps_hdv_seed42": {
+   "stats": {
+    "av_penetration": 0.0,
+    "avg_cells_held": 7.879148894502336,
+    "avg_delay": 15.422725549483564,
+    "avg_lc_per_km": 0.26287875723815085,
+    "avg_origin_wait": 3.958610812015662,
+    "avg_travel_time": 141.79726429486723,
+    "num_completed": 271,
+    "num_never_entered": 2,
+    "pct_delayed_20s": 32.84132841328413,
+    "seed": 42,
+    "throughput_per_hour": 3613.3333333333335,
+    "total_dlc": 415,
+    "total_lc": 603,
+    "total_mlc": 188
+   },
+   "counters": {
+    "av_controller_updates": 0,
+    "cf_evaluations": 46794,
+    "gap_rejections": 19168,
+    "lane_changes": 615,
+    "lc_patience_failures": 0,
+    "missed_exits": 11,
+    "simpy_events": 2516857,
+    "slowdowns": 4804,
+    "speed_evaluations": 77684
+   }
+  }
+ }
+}

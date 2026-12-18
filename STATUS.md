@@ -1,7 +1,13 @@
 # odca-des: status
 > Read `PROJECT.md` first (the spec). This file = where things stand and what to do next. Entries
-> older than the current wave are in `STATUS_ARCHIVE.md`. Last updated **2026-11-09**.
+> older than the current wave are in `STATUS_ARCHIVE.md`. Last updated **2026-12-18**.
 > **Current wave:** extraction and refactor, since 2026-09-19
+
+> **2026-12-18: destination weight before the rate conversion, the weight's own curve, platform-tagged goldens, release 0.4.0. Shipped as PR #47 (Kerem's OK 2026-12-18)**
+> Reviewer 1 of paper-lc-logistic (Transportmetrica B) showed the destination weight was applied after the rate conversion, so the weighted DLC probability depended on the evaluation rate (p = w = 0.5: 25.0% to 28.9% at 1 to 10 evaluations a second). Kerem (via Claudine): the paper plan's recommended option. Fixed: q = 1 - (1 - w p)^x (D-2026-12-18-1); `dlc_keeps_destination_k` and `_r0`, default None (D-2026-12-18-2); release 0.4.0 as 0.3.0 was (D-2026-12-18-3).
+> paper_lc_logistic on the Mac, before to after the fix: human fleet 3,467 to 3,520 veh/h, delay 20.8 to 22.0 s, lane changes 2,141 to 1,985; 50% AV 4,213 to 4,147 veh/h, 11.2 to 11.9 s, 1,947 to 1,723. The other 39 digested runs identical (`tests/output_digest.py`).
+> The Mac does not reproduce the laptop's goldens (22 of 30 runs on the unchanged `main`). Kerem: "Run on the Mac, platform-tagged goldens" (D-2026-12-18-4, closes A-2026-12-18-3): `fingerprint-linux-x86_64.json` (laptop) and `fingerprint-darwin-arm64.json` (Mac) in every golden folder, `docs/golden-platforms.md`. Open: A-2026-12-18-1, -2, -4, -6.
+> Proof: `uv run pytest -n 8` on this Mac, 195 passed, 3 skipped (viewer extra), 0 failed. ⏳ Tag `v0.4.0` on the merge commit, GitHub release `odca-des 0.4.0`, Zenodo; paper-lc-logistic reruns on `v0.4.0` on the Mac.
 
 > **2026-11-09: release 0.3.0 prepared, not yet tagged. Shipped as PR #46 (Kerem's OK 2026-11-09)**
 > Kerem (via Claudine): "Release odca-des 0.3.0 and cite it": "fine". `pyproject.toml`, `uv.lock` and `.zenodo.json` say 0.3.0 (the description now names the platooning manuscript); CHANGELOG 0.3.0 section covers PR #42 to #45, and the PR #42 line now starts "PR #42:"; D-2026-11-09-1. Package code at `5e89801` equals `ef26dd4`, the commit paper-odca-platoon's runs used (they differ in CHANGELOG, HANDOVER, STATUS only).

@@ -1,4 +1,9 @@
 {
+ "platform": {
+  "tag": "linux-x86_64",
+  "python": null,
+  "numpy": null
+ },
  "runs": {
   "S3_dcp_70av_seed42": {
    "stats": {

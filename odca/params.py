@@ -113,18 +113,27 @@ class LogisticLaneChangeConfig(BaseLaneChangeConfig):
     # `second` (both per second) or `evaluation` (both per evaluation) (D-2026-10-03-4)
     rate_rule: str = "distance"
     # a discretionary change that leads away from the destination lane is drawn with its
-    # probability times 1 - P_MLC(r, n + 1), the mandatory curve it would then face
-    # (D-2026-10-03-5)
+    # per-second probability times 1 - P_MLC(r, n + 1), the mandatory curve it would then
+    # face, before the rate rule converts it over the exposure (D-2026-10-03-5, D-2026-12-18-1)
     dlc_keeps_destination: bool = False
+    # the weight's own logistic curve; None takes the driver's `mlc_k` and `mlc_r0`
+    # (D-2026-12-18-2)
+    dlc_keeps_destination_k: Optional[float] = None
+    dlc_keeps_destination_r0: Optional[float] = None
 
     def __post_init__(self):
-        """Refuse a rate rule that does not exist.
+        """Refuse a rate rule that does not exist and a destination-weight curve that is no curve.
 
         Raises:
-            ValueError: `rate_rule` is not one of `RATE_RULES`.
+            ValueError: `rate_rule` is not one of `RATE_RULES`, or `dlc_keeps_destination_k` or
+                `dlc_keeps_destination_r0` is set and not above 0.
         """
         if self.rate_rule not in RATE_RULES:
             raise ValueError(f"rate_rule {self.rate_rule!r} is not one of {RATE_RULES}")
+        for name in ("dlc_keeps_destination_k", "dlc_keeps_destination_r0"):
+            value = getattr(self, name)
+            if value is not None and not value > 0:
+                raise ValueError(f"{name} {value!r} must be above 0 or None")
 
 
 @dataclass(**_FROZEN_FAMILY)

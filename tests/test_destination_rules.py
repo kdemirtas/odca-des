@@ -88,7 +88,9 @@ def test_weight_is_one_minus_the_mandatory_curve_with_one_more_lane():
         vehicle = SimpleNamespace(destination_lane=destination_lane, destination_cell_idx=300,
                                   cell=SimpleNamespace(lane=SimpleNamespace(idx=lane)))
         driver = SimpleNamespace(vehicle=vehicle, _remaining_distance_ratio=lambda: ratio,
-                                 lane_change=SimpleNamespace(mlc_k=8.0, mlc_r0=0.3))
+                                 lane_change=SimpleNamespace(
+                                     mlc_k=8.0, mlc_r0=0.3, dlc_keeps_destination_k=None,
+                                     dlc_keeps_destination_r0=None))
         driver._lane_changes_to_destination = lambda: abs(lane - destination_lane)
         side = SimpleNamespace(lane=SimpleNamespace(idx=side_lane))
         return HumanDriver._keeps_destination_weight(driver, side)
@@ -104,3 +106,94 @@ def test_weight_is_one_minus_the_mandatory_curve_with_one_more_lane():
 
 def test_no_discretionary_change_away_from_the_exit_lane_in_the_forced_zone():
     assert _late_changes_away(_run(keeps=True, stops=False, av_penetration=0.0)) == 0
+
+
+def _weighing_driver(lane_change, weight=None, lane=1, side_lane=2, destination_lane=1,
+                     ratio=0.5):
+    """A stand-in driver in `lane`, considering `side_lane`, with the package's own rules.
+
+    `weight` replaces the destination weight by a constant; None keeps the real one.
+    """
+    from types import SimpleNamespace
+
+    from odca.entity.driver import HumanDriver
+
+    vehicle = SimpleNamespace(destination_lane=destination_lane, destination_cell_idx=300,
+                              speed=4.0, cell=SimpleNamespace(lane=SimpleNamespace(idx=lane)))
+    driver = SimpleNamespace(vehicle=vehicle, lane_change=lane_change,
+                             _remaining_distance_ratio=lambda: ratio)
+    driver._lane_changes_to_destination = lambda: abs(lane - destination_lane)
+    if weight is None:
+        driver._keeps_destination_weight = (
+            lambda side: HumanDriver._keeps_destination_weight(driver, side))
+    else:
+        driver._keeps_destination_weight = lambda side: weight
+    side = SimpleNamespace(lane=SimpleNamespace(idx=side_lane))
+    return driver, side
+
+
+def test_weighted_dlc_probability_over_one_second_is_the_same_at_any_evaluation_rate():
+    """Reviewer 1 of paper-lc-logistic (Transportmetrica B, 2026-12-18): with p = 0.5 and
+    w = 0.5 the weighted probability over one second was 25.0% at one evaluation, 27.1% at
+    two and 28.9% at ten, because the weight was applied after the rate conversion. Weighed
+    first, every split gives w p = 25.0% (D-2026-12-18-1)."""
+    from odca.entity.driver import HumanDriver
+
+    lane_change = replace(sim_config().hdv_driver.lane_change, dlc_keeps_destination=True)
+    driver, side = _weighing_driver(lane_change, weight=0.5)
+    side_speed = driver.vehicle.speed + lane_change.dlc_v0   # dv = v0: the curve gives 0.5
+    cumulative = {}
+    for evaluations in (1, 2, 10):
+        per_evaluation = HumanDriver._dlc_request_probability(
+            driver, side, side_speed, 1.0 / evaluations)
+        cumulative[evaluations] = 1 - (1 - per_evaluation) ** evaluations
+    assert cumulative[1] == pytest.approx(0.25)
+    assert cumulative[2] == pytest.approx(0.25)
+    assert cumulative[10] == pytest.approx(0.25)
+    # the weight is applied before the conversion, so switching it off gives p itself at x = 1
+    unweighted = _weighing_driver(replace(lane_change, dlc_keeps_destination=False), weight=0.5)
+    assert HumanDriver._dlc_request_probability(*unweighted, side_speed, 1.0) == pytest.approx(0.5)
+
+
+def test_destination_weight_curve_defaults_to_the_mandatory_one_and_takes_its_own():
+    from odca.models.lane_changing.mandatory import mlc_probability
+
+    fields = LogisticLaneChangeConfig.__dataclass_fields__
+    assert fields["dlc_keeps_destination_k"].default is None
+    assert fields["dlc_keeps_destination_r0"].default is None
+    own = replace(sim_config().hdv_driver.lane_change, dlc_keeps_destination=True)
+    driver, side = _weighing_driver(own, ratio=0.5)
+    assert driver._keeps_destination_weight(side) == pytest.approx(
+        1 - mlc_probability(0.5, 1, own.mlc_k, own.mlc_r0))
+    separate = replace(own, dlc_keeps_destination_k=4.0, dlc_keeps_destination_r0=0.5)
+    driver, side = _weighing_driver(separate, ratio=0.5)
+    assert driver._keeps_destination_weight(side) == pytest.approx(
+        1 - mlc_probability(0.5, 1, 4.0, 0.5))
+    assert driver._keeps_destination_weight(side) != pytest.approx(
+        1 - mlc_probability(0.5, 1, own.mlc_k, own.mlc_r0))
+    # one of the two set: the other stays the driver's own
+    steepness_only = replace(own, dlc_keeps_destination_k=4.0)
+    driver, side = _weighing_driver(steepness_only, ratio=0.5)
+    assert driver._keeps_destination_weight(side) == pytest.approx(
+        1 - mlc_probability(0.5, 1, 4.0, own.mlc_r0))
+
+
+@pytest.mark.parametrize("field", ["dlc_keeps_destination_k", "dlc_keeps_destination_r0"])
+def test_destination_weight_curve_is_validated(field):
+    from dataclasses import asdict
+
+    from omegaconf.errors import ValidationError
+
+    from odca.params import HumanDriverConfig, validate
+
+    hdv = sim_config().hdv_driver
+    with pytest.raises(ValueError, match=field):
+        replace(hdv.lane_change, **{field: 0.0})
+    with pytest.raises(ValueError, match=field):
+        replace(hdv.lane_change, **{field: -1.0})
+    as_mapping = asdict(hdv)
+    as_mapping["lane_change"][field] = "steep"
+    with pytest.raises(ValidationError):
+        validate(HumanDriverConfig, as_mapping)
+    as_mapping["lane_change"][field] = 4
+    assert getattr(validate(HumanDriverConfig, as_mapping).lane_change, field) == 4.0

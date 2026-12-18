@@ -54,6 +54,39 @@ way round a blockage; under `second` a stopped or queued vehicle keeps collectin
 exposure, because time passes while no distance is driven. Both are what the names say, and both
 are reasons the model uses `distance`.
 
+## The destination weight goes before the conversion (2026-12-18)
+Decision D-2026-12-18-1. With `dlc_keeps_destination` on, a discretionary change into a lane
+further from the destination lane is weighed by w = 1 - P_MLC(r, n + 1) (D-2026-10-03-5). Until
+2026-12-18 the weight multiplied the converted probability, q* = w (1 - (1 - p)^x), which put the
+evaluation rate back into the result: the conversion is additive over splits of the exposure,
+the product with w is not.
+
+Reviewer 1 of paper-lc-logistic (Transportmetrica B, TTRB-2026-0848) showed it with p = 0.5 and
+w = 0.5 over one second of exposure, splitting the second into k evaluations of x = 1/k each:
+
+| evaluations k | per evaluation q* = w (1 - (1 - p)^(1/k)) | over the second 1 - (1 - q*)^k |
+|---|---|---|
+| 1 | 0.5 × 0.5 = 0.250 | 25.0% |
+| 2 | 0.5 × 0.2929 = 0.1464 | 27.1% |
+| 10 | 0.5 × 0.0670 = 0.0335 | 28.9% |
+| k → ∞ | | 1 - (1 - p)^w = 29.3% |
+
+The fix weighs the per-second probability first and converts the product:
+
+    q* = 1 - (1 - w p)^x
+
+Splitting x into k steps gives (1 - w p)^(x/k · k) = (1 - w p)^x, the same algebra as the rule
+above, so every row of the table reads 25.0% and w p is what the driver faces at x = 1. The
+alternative, a hazard multiplier q* = 1 - (1 - p)^(w x), is additive too but gives
+1 - 0.5^0.5 = 29.3% at x = 1, so "weight" would no longer mean "the share of the probability
+that is left"; it was not taken. The paper-lc-logistic golden moved with the fix and was
+re-recorded; `dlc_keeps_destination` is off in paper-odca-des and paper-odca-platoon, whose runs
+are unchanged (`tests/output_digest.py`).
+
+The weight's curve may differ from the driver's mandatory curve: `dlc_keeps_destination_k` and
+`dlc_keeps_destination_r0` (default None, the driver's own `mlc_k` and `mlc_r0`) let a paper
+sweep the mandatory midpoint while the weight stays fixed (D-2026-12-18-2).
+
 ## A finding for the lane-change paper
 
 The DLC curve gives p = 0.047 per second even at zero speed advantage (dv = 0). That is one

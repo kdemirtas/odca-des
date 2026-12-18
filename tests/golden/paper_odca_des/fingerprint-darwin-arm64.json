@@ -1,181 +1,180 @@
 {
- "mode": "quick",
- "seeds": [
-  1,
-  2,
-  3
- ],
+ "platform": {
+  "tag": "darwin-arm64",
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
  "runs": {
   "S1_baseline_seed1": {
    "stats": {
     "av_penetration": 0.0,
-    "avg_cells_held": 7.714303388297252,
-    "avg_delay": 19.40115455276071,
-    "avg_lc_per_km": 1.3821831678993874,
-    "avg_origin_wait": 1.9371684899066695,
-    "avg_travel_time": 141.4991999499828,
+    "avg_cells_held": 7.621197508466367,
+    "avg_delay": 21.651494326858344,
+    "avg_lc_per_km": 1.3948436341238668,
+    "avg_origin_wait": 1.890149555522174,
+    "avg_travel_time": 144.31667147335966,
     "hdv_action_interval": 1.0,
-    "num_completed": 244,
-    "num_never_entered": 9,
-    "pct_delayed_20s": 45.08196721311475,
+    "num_completed": 241,
+    "num_never_entered": 7,
+    "pct_delayed_20s": 53.11203319502075,
     "seed": 1,
-    "throughput_per_hour": 3253.3333333333335
+    "throughput_per_hour": 3213.3333333333335
    },
    "counters": {
     "av_controller_updates": 0,
-    "cf_evaluations": 46072,
-    "gap_rejections": 27058,
-    "lane_changes": 3020,
+    "cf_evaluations": 47455,
+    "gap_rejections": 25532,
+    "lane_changes": 3094,
     "lc_patience_failures": 0,
-    "missed_exits": 39,
-    "simpy_events": 2272596,
-    "slowdowns": 4406,
-    "speed_evaluations": 74936
+    "missed_exits": 34,
+    "simpy_events": 2287428,
+    "slowdowns": 4252,
+    "speed_evaluations": 75809
    }
   },
   "S1_baseline_seed2": {
    "stats": {
     "av_penetration": 0.0,
-    "avg_cells_held": 7.666906101306781,
-    "avg_delay": 19.820084323035246,
-    "avg_lc_per_km": 1.3559468113558693,
-    "avg_origin_wait": 2.0304970375839084,
-    "avg_travel_time": 139.2676785614624,
+    "avg_cells_held": 7.667634188735259,
+    "avg_delay": 20.0821839165455,
+    "avg_lc_per_km": 1.3610984782876194,
+    "avg_origin_wait": 2.07970476407301,
+    "avg_travel_time": 139.59916108000326,
     "hdv_action_interval": 1.0,
-    "num_completed": 251,
-    "num_never_entered": 30,
-    "pct_delayed_20s": 47.808764940239044,
+    "num_completed": 256,
+    "num_never_entered": 26,
+    "pct_delayed_20s": 48.046875,
     "seed": 2,
-    "throughput_per_hour": 3346.6666666666665
+    "throughput_per_hour": 3413.3333333333335
    },
    "counters": {
     "av_controller_updates": 0,
-    "cf_evaluations": 46653,
-    "gap_rejections": 27522,
-    "lane_changes": 2950,
+    "cf_evaluations": 46731,
+    "gap_rejections": 27127,
+    "lane_changes": 2947,
     "lc_patience_failures": 0,
-    "missed_exits": 40,
-    "simpy_events": 2311683,
-    "slowdowns": 4433,
-    "speed_evaluations": 76533
+    "missed_exits": 46,
+    "simpy_events": 2309269,
+    "slowdowns": 4405,
+    "speed_evaluations": 76537
    }
   },
   "S1_baseline_seed3": {
    "stats": {
     "av_penetration": 0.0,
-    "avg_cells_held": 7.270914884171458,
-    "avg_delay": 29.19550039450899,
-    "avg_lc_per_km": 1.6373061612886912,
-    "avg_origin_wait": 3.0261250366350327,
-    "avg_travel_time": 149.71030638497524,
+    "avg_cells_held": 7.306612382294586,
+    "avg_delay": 27.358373904472753,
+    "avg_lc_per_km": 1.5284286391351167,
+    "avg_origin_wait": 3.113852413566416,
+    "avg_travel_time": 148.1496311054181,
     "hdv_action_interval": 1.0,
-    "num_completed": 226,
-    "num_never_entered": 6,
-    "pct_delayed_20s": 66.3716814159292,
+    "num_completed": 227,
+    "num_never_entered": 10,
+    "pct_delayed_20s": 66.96035242290749,
     "seed": 3,
-    "throughput_per_hour": 3013.3333333333335
+    "throughput_per_hour": 3026.6666666666665
    },
    "counters": {
     "av_controller_updates": 0,
-    "cf_evaluations": 55045,
-    "gap_rejections": 26678,
-    "lane_changes": 3334,
+    "cf_evaluations": 53941,
+    "gap_rejections": 26435,
+    "lane_changes": 3158,
     "lc_patience_failures": 0,
-    "missed_exits": 33,
-    "simpy_events": 2289416,
-    "slowdowns": 4324,
-    "speed_evaluations": 82332
+    "missed_exits": 30,
+    "simpy_events": 2303821,
+    "slowdowns": 4270,
+    "speed_evaluations": 81298
    }
   },
   "S2_low_av_seed1": {
    "stats": {
     "av_penetration": 0.3,
-    "avg_cells_held": 6.448406975925631,
-    "avg_delay": 15.107341393336707,
-    "avg_lc_per_km": 1.03166347405642,
-    "avg_origin_wait": 1.3778014792807047,
-    "avg_travel_time": 136.23226909720796,
+    "avg_cells_held": 6.416694457051834,
+    "avg_delay": 14.590197455974167,
+    "avg_lc_per_km": 0.9998718508995447,
+    "avg_origin_wait": 1.4087772594234893,
+    "avg_travel_time": 136.73886609502358,
     "hdv_action_interval": 1.0,
-    "num_completed": 266,
-    "num_never_entered": 0,
-    "pct_delayed_20s": 30.075187969924812,
+    "num_completed": 260,
+    "num_never_entered": 1,
+    "pct_delayed_20s": 26.923076923076923,
     "seed": 1,
-    "throughput_per_hour": 3546.6666666666665
+    "throughput_per_hour": 3466.6666666666665
    },
    "counters": {
     "av_controller_updates": 2978,
-    "cf_evaluations": 182581,
-    "gap_rejections": 15463,
-    "lane_changes": 2429,
+    "cf_evaluations": 184956,
+    "gap_rejections": 15188,
+    "lane_changes": 2397,
     "lc_patience_failures": 0,
-    "missed_exits": 15,
-    "simpy_events": 2318791,
-    "slowdowns": 3245,
-    "speed_evaluations": 243945
+    "missed_exits": 19,
+    "simpy_events": 2326867,
+    "slowdowns": 3300,
+    "speed_evaluations": 243602
    }
   },
   "S2_low_av_seed2": {
    "stats": {
     "av_penetration": 0.3,
-    "avg_cells_held": 6.6592624312655415,
-    "avg_delay": 16.705606952760057,
-    "avg_lc_per_km": 1.2083407621099753,
-    "avg_origin_wait": 1.6752596308205883,
-    "avg_travel_time": 136.95306703983883,
+    "avg_cells_held": 6.6314378262407345,
+    "avg_delay": 16.641922134193273,
+    "avg_lc_per_km": 1.1742266545534426,
+    "avg_origin_wait": 1.774229270901459,
+    "avg_travel_time": 136.63198741945763,
     "hdv_action_interval": 1.0,
-    "num_completed": 265,
-    "num_never_entered": 13,
-    "pct_delayed_20s": 35.471698113207545,
+    "num_completed": 271,
+    "num_never_entered": 5,
+    "pct_delayed_20s": 35.42435424354243,
     "seed": 2,
-    "throughput_per_hour": 3533.3333333333335
+    "throughput_per_hour": 3613.3333333333335
    },
    "counters": {
     "av_controller_updates": 2993,
-    "cf_evaluations": 181125,
-    "gap_rejections": 17465,
-    "lane_changes": 2574,
+    "cf_evaluations": 184955,
+    "gap_rejections": 18736,
+    "lane_changes": 2620,
     "lc_patience_failures": 0,
-    "missed_exits": 34,
-    "simpy_events": 2362669,
-    "slowdowns": 3505,
-    "speed_evaluations": 239709
+    "missed_exits": 29,
+    "simpy_events": 2377270,
+    "slowdowns": 3488,
+    "speed_evaluations": 239876
    }
   },
   "S2_low_av_seed3": {
    "stats": {
     "av_penetration": 0.3,
-    "avg_cells_held": 6.305414300317989,
-    "avg_delay": 23.15910303274772,
-    "avg_lc_per_km": 1.23844670060984,
-    "avg_origin_wait": 2.511321931230336,
-    "avg_travel_time": 145.7560080808208,
+    "avg_cells_held": 6.279396812249395,
+    "avg_delay": 22.83292281758245,
+    "avg_lc_per_km": 1.284032536121927,
+    "avg_origin_wait": 2.4265931989156226,
+    "avg_travel_time": 144.13273746076686,
     "hdv_action_interval": 1.0,
-    "num_completed": 256,
-    "num_never_entered": 7,
-    "pct_delayed_20s": 53.515625,
+    "num_completed": 249,
+    "num_never_entered": 8,
+    "pct_delayed_20s": 51.80722891566265,
     "seed": 3,
-    "throughput_per_hour": 3413.3333333333335
+    "throughput_per_hour": 3320.0
    },
    "counters": {
     "av_controller_updates": 2964,
-    "cf_evaluations": 203238,
-    "gap_rejections": 17954,
-    "lane_changes": 2684,
+    "cf_evaluations": 199264,
+    "gap_rejections": 17740,
+    "lane_changes": 2773,
     "lc_patience_failures": 0,
-    "missed_exits": 25,
-    "simpy_events": 2397701,
-    "slowdowns": 3467,
-    "speed_evaluations": 252828
+    "missed_exits": 24,
+    "simpy_events": 2361209,
+    "slowdowns": 3341,
+    "speed_evaluations": 252459
    }
   },
   "S3_med_av_seed1": {
    "stats": {
     "av_penetration": 0.5,
-    "avg_cells_held": 5.916379011663759,
-    "avg_delay": 10.895687006601165,
+    "avg_cells_held": 5.916379008928979,
+    "avg_delay": 10.895687044846623,
     "avg_lc_per_km": 0.8057617238837234,
-    "avg_origin_wait": 0.6517713458648678,
-    "avg_travel_time": 132.36315323212787,
+    "avg_origin_wait": 0.6517713458650529,
+    "avg_travel_time": 132.36315327037335,
     "hdv_action_interval": 1.0,
     "num_completed": 279,
     "num_never_entered": 1,
@@ -185,14 +184,14 @@
    },
    "counters": {
     "av_controller_updates": 2991,
-    "cf_evaluations": 265150,
-    "gap_rejections": 10453,
-    "lane_changes": 1795,
+    "cf_evaluations": 265154,
+    "gap_rejections": 10470,
+    "lane_changes": 1797,
     "lc_patience_failures": 0,
     "missed_exits": 15,
-    "simpy_events": 2403515,
-    "slowdowns": 2552,
-    "speed_evaluations": 349137
+    "simpy_events": 2403519,
+    "slowdowns": 2551,
+    "speed_evaluations": 349141
    }
   },
   "S3_med_av_seed2": {
@@ -225,28 +224,28 @@
   "S3_med_av_seed3": {
    "stats": {
     "av_penetration": 0.5,
-    "avg_cells_held": 5.615626390611531,
-    "avg_delay": 15.049436631286516,
-    "avg_lc_per_km": 0.8945745587533491,
-    "avg_origin_wait": 1.3561574814522817,
-    "avg_travel_time": 138.9997018832718,
+    "avg_cells_held": 5.603271919796367,
+    "avg_delay": 14.947001762852839,
+    "avg_lc_per_km": 0.8479514455456807,
+    "avg_origin_wait": 1.3714597727699853,
+    "avg_travel_time": 138.562918717866,
     "hdv_action_interval": 1.0,
-    "num_completed": 290,
-    "num_never_entered": 4,
-    "pct_delayed_20s": 29.310344827586203,
+    "num_completed": 289,
+    "num_never_entered": 3,
+    "pct_delayed_20s": 27.68166089965398,
     "seed": 3,
-    "throughput_per_hour": 3866.6666666666665
+    "throughput_per_hour": 3853.3333333333335
    },
    "counters": {
     "av_controller_updates": 2974,
-    "cf_evaluations": 274248,
-    "gap_rejections": 12456,
-    "lane_changes": 2015,
+    "cf_evaluations": 275514,
+    "gap_rejections": 14031,
+    "lane_changes": 1925,
     "lc_patience_failures": 0,
-    "missed_exits": 23,
-    "simpy_events": 2484539,
-    "slowdowns": 2819,
-    "speed_evaluations": 355077
+    "missed_exits": 18,
+    "simpy_events": 2467006,
+    "slowdowns": 2809,
+    "speed_evaluations": 354867
    }
   },
   "S4_high_av_seed1": {
@@ -306,271 +305,271 @@
   "S4_high_av_seed3": {
    "stats": {
     "av_penetration": 0.7,
-    "avg_cells_held": 4.945366709723942,
-    "avg_delay": 8.58337662908426,
-    "avg_lc_per_km": 0.5681939306429297,
-    "avg_origin_wait": 0.7407026306337587,
-    "avg_travel_time": 132.85876627211647,
+    "avg_cells_held": 4.907071369207716,
+    "avg_delay": 9.453660550109026,
+    "avg_lc_per_km": 0.5739293329283992,
+    "avg_origin_wait": 0.7498067533418395,
+    "avg_travel_time": 133.85206642054987,
     "hdv_action_interval": 1.0,
-    "num_completed": 306,
+    "num_completed": 304,
     "num_never_entered": 2,
-    "pct_delayed_20s": 1.9607843137254901,
+    "pct_delayed_20s": 5.592105263157895,
     "seed": 3,
-    "throughput_per_hour": 4080.0
+    "throughput_per_hour": 4053.3333333333335
    },
    "counters": {
     "av_controller_updates": 2989,
-    "cf_evaluations": 322324,
-    "gap_rejections": 8288,
-    "lane_changes": 1383,
+    "cf_evaluations": 328075,
+    "gap_rejections": 9369,
+    "lane_changes": 1362,
     "lc_patience_failures": 0,
-    "missed_exits": 16,
-    "simpy_events": 2492789,
-    "slowdowns": 1852,
-    "speed_evaluations": 434479
+    "missed_exits": 26,
+    "simpy_events": 2499140,
+    "slowdowns": 1963,
+    "speed_evaluations": 436248
    }
   },
   "BN_0av_seed1": {
    "stats": {
     "av_penetration": 0.0,
-    "avg_cells_held": 5.938225523544621,
-    "avg_delay": 79.75704549655286,
-    "avg_lc_per_km": 0.6697370733533355,
-    "avg_origin_wait": 1.1332755709280988,
-    "avg_travel_time": 192.39042018637522,
+    "avg_cells_held": 5.966908574639657,
+    "avg_delay": 77.61987967157157,
+    "avg_lc_per_km": 0.6248594098640075,
+    "avg_origin_wait": 1.0997626707496782,
+    "avg_travel_time": 190.2532543613939,
     "hdv_action_interval": 1.0,
     "num_completed": 372,
     "num_never_entered": 0,
-    "pct_delayed_20s": 84.67741935483872,
+    "pct_delayed_20s": 84.94623655913979,
     "seed": 1,
     "throughput_per_hour": 2480.0
    },
    "counters": {
     "av_controller_updates": 0,
-    "cf_evaluations": 92258,
-    "gap_rejections": 10434,
-    "lane_changes": 1565,
+    "cf_evaluations": 91841,
+    "gap_rejections": 10699,
+    "lane_changes": 1515,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2886922,
-    "slowdowns": 5120,
-    "speed_evaluations": 126323
+    "simpy_events": 2902974,
+    "slowdowns": 5127,
+    "speed_evaluations": 125693
    }
   },
   "BN_0av_seed2": {
    "stats": {
     "av_penetration": 0.0,
-    "avg_cells_held": 6.227764560153058,
-    "avg_delay": 66.74794706772686,
-    "avg_lc_per_km": 0.6097923134447557,
-    "avg_origin_wait": 1.0872746086172052,
-    "avg_travel_time": 179.29034561405823,
+    "avg_cells_held": 6.290154907573912,
+    "avg_delay": 65.55391697673751,
+    "avg_lc_per_km": 0.5890664118541987,
+    "avg_origin_wait": 1.0558804466372036,
+    "avg_travel_time": 178.0467182930641,
     "hdv_action_interval": 1.0,
-    "num_completed": 381,
+    "num_completed": 374,
     "num_never_entered": 0,
-    "pct_delayed_20s": 79.52755905511812,
+    "pct_delayed_20s": 79.14438502673798,
     "seed": 2,
-    "throughput_per_hour": 2540.0
+    "throughput_per_hour": 2493.3333333333335
    },
    "counters": {
     "av_controller_updates": 0,
-    "cf_evaluations": 82513,
-    "gap_rejections": 10004,
-    "lane_changes": 1441,
+    "cf_evaluations": 83036,
+    "gap_rejections": 9920,
+    "lane_changes": 1450,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2866807,
-    "slowdowns": 5347,
-    "speed_evaluations": 118198
+    "simpy_events": 2848521,
+    "slowdowns": 5422,
+    "speed_evaluations": 118741
    }
   },
   "BN_0av_seed3": {
    "stats": {
     "av_penetration": 0.0,
-    "avg_cells_held": 6.246089173286364,
-    "avg_delay": 65.1520202860312,
-    "avg_lc_per_km": 0.6721040344410822,
-    "avg_origin_wait": 1.1869087315901459,
-    "avg_travel_time": 177.81933307933454,
+    "avg_cells_held": 6.087898607004823,
+    "avg_delay": 71.586474735501,
+    "avg_lc_per_km": 0.6910240168806404,
+    "avg_origin_wait": 1.1918317298016312,
+    "avg_travel_time": 184.18498657787802,
     "hdv_action_interval": 1.0,
-    "num_completed": 377,
+    "num_completed": 367,
     "num_never_entered": 0,
-    "pct_delayed_20s": 80.90185676392572,
+    "pct_delayed_20s": 82.28882833787466,
     "seed": 3,
-    "throughput_per_hour": 2513.3333333333335
+    "throughput_per_hour": 2446.6666666666665
    },
    "counters": {
     "av_controller_updates": 0,
-    "cf_evaluations": 86044,
-    "gap_rejections": 10462,
-    "lane_changes": 1543,
+    "cf_evaluations": 89618,
+    "gap_rejections": 11138,
+    "lane_changes": 1615,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2901117,
-    "slowdowns": 5359,
-    "speed_evaluations": 120571
+    "simpy_events": 2917368,
+    "slowdowns": 5358,
+    "speed_evaluations": 124095
    }
   },
   "BN_30av_seed1": {
    "stats": {
     "av_penetration": 0.3,
-    "avg_cells_held": 5.631439396930399,
-    "avg_delay": 45.02308270704466,
-    "avg_lc_per_km": 0.6021260860362464,
-    "avg_origin_wait": 0.7033335572549797,
-    "avg_travel_time": 158.12325176874788,
+    "avg_cells_held": 5.622749897742233,
+    "avg_delay": 45.160539048685415,
+    "avg_lc_per_km": 0.6294079461118716,
+    "avg_origin_wait": 0.7216877823200936,
+    "avg_travel_time": 158.2607081103886,
     "hdv_action_interval": 1.0,
     "num_completed": 455,
     "num_never_entered": 0,
-    "pct_delayed_20s": 80.43956043956044,
+    "pct_delayed_20s": 82.85714285714286,
     "seed": 1,
     "throughput_per_hour": 3033.3333333333335
    },
    "counters": {
     "av_controller_updates": 5999,
-    "cf_evaluations": 265466,
-    "gap_rejections": 8597,
-    "lane_changes": 1526,
+    "cf_evaluations": 264222,
+    "gap_rejections": 8649,
+    "lane_changes": 1546,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2922020,
-    "slowdowns": 3982,
-    "speed_evaluations": 336404
+    "simpy_events": 2911940,
+    "slowdowns": 3944,
+    "speed_evaluations": 335999
    }
   },
   "BN_30av_seed2": {
    "stats": {
     "av_penetration": 0.3,
-    "avg_cells_held": 5.682311821171281,
-    "avg_delay": 41.19054639046898,
-    "avg_lc_per_km": 0.5997861309284157,
-    "avg_origin_wait": 0.5959385630778927,
-    "avg_travel_time": 154.12420668989657,
+    "avg_cells_held": 5.689502457857097,
+    "avg_delay": 41.75710963718081,
+    "avg_lc_per_km": 0.5831637778752183,
+    "avg_origin_wait": 0.5968417227663236,
+    "avg_travel_time": 154.68570570478576,
     "hdv_action_interval": 1.0,
-    "num_completed": 447,
+    "num_completed": 446,
     "num_never_entered": 0,
-    "pct_delayed_20s": 75.83892617449665,
+    "pct_delayed_20s": 73.76681614349776,
     "seed": 2,
-    "throughput_per_hour": 2980.0
+    "throughput_per_hour": 2973.3333333333335
    },
    "counters": {
     "av_controller_updates": 5999,
-    "cf_evaluations": 272931,
-    "gap_rejections": 7983,
-    "lane_changes": 1480,
+    "cf_evaluations": 270253,
+    "gap_rejections": 7099,
+    "lane_changes": 1408,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2871531,
-    "slowdowns": 3888,
-    "speed_evaluations": 347621
+    "simpy_events": 2863557,
+    "slowdowns": 3959,
+    "speed_evaluations": 348475
    }
   },
   "BN_30av_seed3": {
    "stats": {
     "av_penetration": 0.3,
-    "avg_cells_held": 6.009116671487619,
-    "avg_delay": 31.30191290475203,
-    "avg_lc_per_km": 0.5870573295805739,
-    "avg_origin_wait": 0.9929185338008331,
-    "avg_travel_time": 144.40208196645503,
+    "avg_cells_held": 6.034059545101482,
+    "avg_delay": 29.96946515173651,
+    "avg_lc_per_km": 0.5753992976663491,
+    "avg_origin_wait": 1.0366467168397329,
+    "avg_travel_time": 143.06039739829333,
     "hdv_action_interval": 1.0,
-    "num_completed": 455,
+    "num_completed": 453,
     "num_never_entered": 0,
-    "pct_delayed_20s": 66.8131868131868,
+    "pct_delayed_20s": 61.36865342163355,
     "seed": 3,
-    "throughput_per_hour": 3033.3333333333335
+    "throughput_per_hour": 3020.0
    },
    "counters": {
     "av_controller_updates": 5999,
-    "cf_evaluations": 256066,
-    "gap_rejections": 6949,
-    "lane_changes": 1440,
+    "cf_evaluations": 251144,
+    "gap_rejections": 7249,
+    "lane_changes": 1399,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2902963,
-    "slowdowns": 4148,
-    "speed_evaluations": 331926
+    "simpy_events": 2910575,
+    "slowdowns": 4081,
+    "speed_evaluations": 329696
    }
   },
   "BN_50av_seed1": {
    "stats": {
     "av_penetration": 0.5,
-    "avg_cells_held": 5.639048817738216,
-    "avg_delay": 11.839691093478985,
-    "avg_lc_per_km": 0.3747845304770336,
-    "avg_origin_wait": 0.5085876675550248,
-    "avg_travel_time": 125.21187817981038,
+    "avg_cells_held": 5.619069639267194,
+    "avg_delay": 12.278771366332062,
+    "avg_lc_per_km": 0.3746287410899234,
+    "avg_origin_wait": 0.5071494985262492,
+    "avg_travel_time": 125.65789224544817,
     "hdv_action_interval": 1.0,
-    "num_completed": 523,
+    "num_completed": 525,
     "num_never_entered": 0,
-    "pct_delayed_20s": 15.105162523900573,
+    "pct_delayed_20s": 15.238095238095239,
     "seed": 1,
-    "throughput_per_hour": 3486.6666666666665
+    "throughput_per_hour": 3500.0
    },
    "counters": {
     "av_controller_updates": 5999,
-    "cf_evaluations": 303025,
-    "gap_rejections": 4216,
-    "lane_changes": 960,
+    "cf_evaluations": 303737,
+    "gap_rejections": 4439,
+    "lane_changes": 958,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2900391,
-    "slowdowns": 2976,
-    "speed_evaluations": 418676
+    "simpy_events": 2904777,
+    "slowdowns": 2887,
+    "speed_evaluations": 419303
    }
   },
   "BN_50av_seed2": {
    "stats": {
     "av_penetration": 0.5,
-    "avg_cells_held": 5.642403878470018,
-    "avg_delay": 12.644651210331942,
-    "avg_lc_per_km": 0.4044883336959395,
-    "avg_origin_wait": 0.4492733514515978,
-    "avg_travel_time": 125.88789445357033,
+    "avg_cells_held": 5.6656883695826945,
+    "avg_delay": 11.965947851027307,
+    "avg_lc_per_km": 0.4065623529733421,
+    "avg_origin_wait": 0.45140476749096275,
+    "avg_travel_time": 125.20542114368722,
     "hdv_action_interval": 1.0,
-    "num_completed": 518,
+    "num_completed": 517,
     "num_never_entered": 0,
-    "pct_delayed_20s": 17.760617760617762,
+    "pct_delayed_20s": 17.2147001934236,
     "seed": 2,
-    "throughput_per_hour": 3453.3333333333335
+    "throughput_per_hour": 3446.6666666666665
    },
    "counters": {
     "av_controller_updates": 5999,
-    "cf_evaluations": 301803,
-    "gap_rejections": 4027,
-    "lane_changes": 1007,
+    "cf_evaluations": 299658,
+    "gap_rejections": 3760,
+    "lane_changes": 1002,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2855454,
-    "slowdowns": 3182,
-    "speed_evaluations": 413195
+    "simpy_events": 2856421,
+    "slowdowns": 3178,
+    "speed_evaluations": 411527
    }
   },
   "BN_50av_seed3": {
    "stats": {
     "av_penetration": 0.5,
-    "avg_cells_held": 5.634984352041992,
-    "avg_delay": 13.108545120661333,
-    "avg_lc_per_km": 0.3643653144921018,
-    "avg_origin_wait": 0.657019770944967,
-    "avg_travel_time": 126.45960895044382,
+    "avg_cells_held": 5.598267023537533,
+    "avg_delay": 14.329547036576358,
+    "avg_lc_per_km": 0.38709218819075925,
+    "avg_origin_wait": 0.6143610055384905,
+    "avg_travel_time": 127.66986430684996,
     "hdv_action_interval": 1.0,
-    "num_completed": 517,
+    "num_completed": 514,
     "num_never_entered": 0,
-    "pct_delayed_20s": 22.823984526112184,
+    "pct_delayed_20s": 25.09727626459144,
     "seed": 3,
-    "throughput_per_hour": 3446.6666666666665
+    "throughput_per_hour": 3426.6666666666665
    },
    "counters": {
     "av_controller_updates": 5999,
-    "cf_evaluations": 312204,
-    "gap_rejections": 4170,
-    "lane_changes": 948,
+    "cf_evaluations": 311568,
+    "gap_rejections": 4499,
+    "lane_changes": 1023,
     "lc_patience_failures": 0,
     "missed_exits": 0,
-    "simpy_events": 2919061,
-    "slowdowns": 3398,
-    "speed_evaluations": 414799
+    "simpy_events": 2917819,
+    "slowdowns": 3272,
+    "speed_evaluations": 419465
    }
   },
   "BN_70av_seed1": {

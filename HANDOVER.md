@@ -2,12 +2,33 @@
 Type: generic
 Resume point. Full detail in `STATUS.md` (top blockquote); shape of the code in `ARCHITECTURE.md`.
 
-## CURRENT: release 0.3.0 merged, not yet tagged (2026-11-09)
+## CURRENT: destination weight before the rate conversion; release 0.4.0 prepared, not shipped (2026-12-18)
+- Branch `claudine/2026-12-18-194808-odca-des`, committed, not pushed: waits for Kerem's OK.
+  Reviewer 1 of paper-lc-logistic (Transportmetrica B, TTRB-2026-0848, major revision) found that
+  the destination weight was applied after the rate conversion, so the weighted DLC probability
+  depended on the evaluation rate. Fixed: q = 1 - (1 - w p)^x (D-2026-12-18-1); the weight may
+  have its own curve, `dlc_keeps_destination_k` and `_r0`, default None (D-2026-12-18-2);
+  release 0.4.0 prepared as 0.3.0 was (D-2026-12-18-3): `pyproject.toml`, `uv.lock`,
+  `.zenodo.json`, CHANGELOG 0.4.0 section naming PR #47 (A-2026-12-18-5).
+- The paper-lc-logistic golden is re-recorded; paper-odca-des and paper-odca-platoon did not move
+  (full-output digests identical) and are left as recorded. Environment finding: in this
+  session's fresh venv 22 of the 30 recorded golden runs of the unchanged `main` fail (every
+  human-heavy run), under every Python of the lock; see A-2026-12-18-3 and STATUS 2026-12-18.
+- 0.3.0 is released: tag `v0.3.0` is at `93be6b4` (the merge of PR #46) and the GitHub release
+  `odca-des 0.3.0` was published on 2026-11-09 (checked through the API on 2026-12-18). Not
+  checked: that Zenodo lists 0.3.0 under concept 23117203, and that paper-odca-platoon cites
+  its version DOI.
+
+**RESUME:** after Kerem's OK, ship this branch (`/putdown`: one PR, CHANGELOG line confirms
+the PR number, merge), then tag `v0.4.0` on the merge commit and publish the GitHub release
+`odca-des 0.4.0`; check Zenodo adds 0.4.0 (and 0.3.0) under concept 23117203. Then
+paper-lc-logistic installs `v0.4.0` and reruns every experiment (its plan D1, D9). Decide
+A-2026-12-18-3 (the goldens and the environment) before the next golden re-record. Still open:
+A-2026-10-03-3 to -5, A-2026-11-05-1, -2, A-2026-12-18-1 to -5.
+
+## Earlier: release 0.3.0 (2026-11-09)
 - `main` is 0.3.0: `pyproject.toml`, `uv.lock`, `.zenodo.json`; CHANGELOG 0.3.0 section (PR #42
-  to #45 and the release PR); D-2026-11-09-1. Still to do: tag `v0.3.0` on the release PR's merge commit, publish
-  the GitHub release `odca-des 0.3.0`, add `## Unreleased` back to CHANGELOG, check the
-  Zenodo version appears under concept 23117203 (the webhook has not fired since it was
-  re-created on 2026-11-03), and paper-odca-platoon cites the new version DOI.
+  to #45 and the release PR); D-2026-11-09-1. Tagged and released on 2026-11-09.
 
 ## Earlier: platoon formation fixes and ring m-bar count, shipped (2026-11-09)
 - A member split off for its exit is not grouped again (D-2026-11-08-5); a solo vehicle joins a

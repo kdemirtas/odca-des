@@ -516,20 +516,40 @@ class Driver:
                 side_speed = side_leader.speed if side_leader else self._v_max
                 if lc.dlc_requires_advantage and side_speed <= current_speed:
                     continue
-                p = probability_over(
-                    dlc_probability(side_speed, current_speed, lc.dlc_k, lc.dlc_v0), exposure)
-                if lc.dlc_keeps_destination:
-                    p *= self._keeps_destination_weight(side)
-                if self.streams.dlc.random() < p:
+                if self.streams.dlc.random() < self._dlc_request_probability(
+                        side, side_speed, exposure):
                     return direction
         return Direction.FORWARD
+
+    def _dlc_request_probability(self, side: Cell, side_speed: float, exposure: float) -> float:
+        """Probability that this evaluation requests a discretionary change into `side`.
+
+        The curve's per-second probability p is weighed first, by w = 1 - P_MLC(r, n + 1) when
+        `dlc_keeps_destination` is on, and the weighted value is then converted over the
+        exposure: q = 1 - (1 - w p)^x. Splitting the exposure over several evaluations gives
+        the same cumulative probability, and w p is recovered at x = 1, by the algebra of the
+        rate rule (D-2026-09-19-22). Weighing after the conversion, w (1 - (1 - p)^x), would
+        make the result depend on how often the driver evaluates (D-2026-12-18-1).
+
+        Args:
+            side: the cell beside the vehicle in the lane considered.
+            side_speed: the speed the vehicle would have in that lane (cells/s).
+            exposure: the DLC exposure since the previous direction evaluation.
+        """
+        lc = self.lane_change
+        p = dlc_probability(side_speed, self.vehicle.speed, lc.dlc_k, lc.dlc_v0)
+        if lc.dlc_keeps_destination:
+            p *= self._keeps_destination_weight(side)
+        return probability_over(p, exposure)
 
     def _keeps_destination_weight(self, side: Cell) -> float:
         """What is left of a discretionary probability when the lane leads away from the exit.
 
         Moving into `side` would leave n + 1 mandatory changes to make; the weight is
         1 - P_MLC(r, n + 1), so the change is free far from the destination and ruled out
-        where the mandatory change back would be near certain (D-2026-10-03-5).
+        where the mandatory change back would be near certain (D-2026-10-03-5). The curve is
+        the driver's own mandatory curve unless `dlc_keeps_destination_k` and
+        `dlc_keeps_destination_r0` give the weight one of its own (D-2026-12-18-2).
 
         Args:
             side: the cell beside the vehicle in the lane considered.
@@ -542,8 +562,9 @@ class Driver:
         if after <= needed:
             return 1.0
         lc = self.lane_change
-        return 1.0 - mlc_probability(self._remaining_distance_ratio(), after,
-                                     lc.mlc_k, lc.mlc_r0)
+        steepness = lc.mlc_k if lc.dlc_keeps_destination_k is None else lc.dlc_keeps_destination_k
+        midpoint = lc.mlc_r0 if lc.dlc_keeps_destination_r0 is None else lc.dlc_keeps_destination_r0
+        return 1.0 - mlc_probability(self._remaining_distance_ratio(), after, steepness, midpoint)
 
     def _lane_changes_to_destination(self) -> int:
         """Number of lane changes needed to reach destination lane."""

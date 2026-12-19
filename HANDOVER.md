@@ -2,7 +2,21 @@
 Type: generic
 Resume point. Full detail in `STATUS.md` (top blockquote); shape of the code in `ARCHITECTURE.md`.
 
-## CURRENT: destination weight before the rate conversion; release 0.4.0 merged, tag pending (2026-12-18)
+## CURRENT: golden copy of paper-lc-logistic's model files synced, shipped (2026-12-19)
+- Shipped from `claudine/2026-12-19-045809-odca-des` with Kerem's OK (STATUS 2026-12-19):
+  `tests/golden/paper_lc_logistic/models/` `mobil.py`, `gipps_lc.py` and `neighbours.py` copied
+  from the paper's main (revision 3), which added a `destination_guard` switch to the MOBIL and
+  Gipps baselines, default on. No golden moved: 195 passed, 3 skipped on the Mac, all 30 golden
+  runs exact, no fingerprint file changed. The paper's `test_golden_copy_is_identical` passes
+  again on this merge.
+
+**RESUME:** tag `v0.4.0` on the merge commit of the 0.4.0 PR (STATUS 2026-12-18 names it) and
+publish the GitHub release `odca-des 0.4.0`, as for 0.3.0; check Zenodo adds 0.4.0 (and 0.3.0)
+under concept 23117203. Then paper-lc-logistic installs `v0.4.0` on the Mac and reruns every
+experiment there (its plan D1, D9; D-2026-12-18-4). Still open: A-2026-10-03-3 to -5,
+A-2026-11-05-1, -2, A-2026-12-18-1, -2, -4, -6.
+
+## Earlier: destination weight before the rate conversion; release 0.4.0 merged, tag pending (2026-12-18)
 - Shipped from `claudine/2026-12-18-194808-odca-des` with Kerem's OK (STATUS 2026-12-18).
   Reviewer 1 of paper-lc-logistic (Transportmetrica B, TTRB-2026-0848, major revision) found that
   the destination weight was applied after the rate conversion, so the weighted DLC probability
@@ -21,12 +35,6 @@ Resume point. Full detail in `STATUS.md` (top blockquote); shape of the code in 
   `odca-des 0.3.0` was published on 2026-11-09 (checked through the API on 2026-12-18). Not
   checked: that Zenodo lists 0.3.0 under concept 23117203, and that paper-odca-platoon cites
   its version DOI.
-
-**RESUME:** tag `v0.4.0` on the merge commit of the 0.4.0 PR (STATUS 2026-12-18 names it) and
-publish the GitHub release `odca-des 0.4.0`, as for 0.3.0; check Zenodo adds 0.4.0 (and 0.3.0)
-under concept 23117203. Then paper-lc-logistic installs `v0.4.0` on the Mac and reruns every
-experiment there (its plan D1, D9; D-2026-12-18-4). Still open: A-2026-10-03-3 to -5,
-A-2026-11-05-1, -2, A-2026-12-18-1, -2, -4, -6.
 
 ## Earlier: release 0.3.0 (2026-11-09)
 - `main` is 0.3.0: `pyproject.toml`, `uv.lock`, `.zenodo.json`; CHANGELOG 0.3.0 section (PR #42

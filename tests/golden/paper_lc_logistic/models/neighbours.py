@@ -62,11 +62,17 @@ def leads_away_too_late(driver, side, urgency_r0: float) -> bool:
     a mandatory change once r <= urgency_r0 * n, so a discretionary change that lands inside
     that zone is not made (paper-lc-logistic:D-2026-10-03-13).
 
+    The guard is switched off by `destination_guard: false` on the baseline's lane-change
+    config, for experiment E4 (results without the added constraints, reviewer 3 comment 4 of
+    TTRB-2026-0848; `review/external/2026-12-18_response_plan.md`).
+
     Args:
         driver: the deciding driver.
         side: the cell beside the vehicle in the lane considered.
         urgency_r0: the baseline's forced-change threshold per lane.
     """
+    if not getattr(getattr(driver, "lane_change", None), "destination_guard", True):
+        return False
     vehicle = driver.vehicle
     if vehicle.destination_lane is None:
         return False

@@ -1,7 +1,12 @@
 # odca-des: status
 > Read `PROJECT.md` first (the spec). This file = where things stand and what to do next. Entries
-> older than the current wave are in `STATUS_ARCHIVE.md`. Last updated **2026-12-18**.
+> older than the current wave are in `STATUS_ARCHIVE.md`. Last updated **2026-12-19**.
 > **Current wave:** extraction and refactor, since 2026-09-19
+
+> **2026-12-19: golden copy of paper-lc-logistic's model files synced. Shipped as PR #48 (Kerem's OK 2026-12-19)**
+> Kerem (via Claudine): paper-lc-logistic's revision 3 is merged on its main; its `code/models/mobil.py`, `gipps_lc.py` and `neighbours.py` gained a `destination_guard` switch (the MOBIL and Gipps baselines can run with the late-change guard off, the paper's experiment E4), so the paper's test that the copy here is identical failed. The three model files are copied from the paper's `code/`, as PR #33 did for `scenarios.py`; `config.py`, `scenarios.py`, `configs/*.yaml` and `models/__init__.py` were already identical, and `experiments.py` is not part of the copy. Nothing of the paper edited. The switch defaults to on, the old behaviour.
+> Proof: every one of the nine copied files is byte-identical to the paper's (`filecmp`). `uv run nice -n 15 pytest -n 4` on this Mac: 195 passed, 3 skipped (viewer extra), 0 failed, the same count as 2026-12-18; `tests/test_golden.py` 33 passed, all 30 runs against the Mac recordings, and no fingerprint file changed (`git status`: the three model files only). The laptop recordings are not read on this platform.
+> ⏳ The 0.4.0 tag and release, below, remain open; paper-lc-logistic's `test_golden_copy_is_identical` passes once its `odca-des` checkout is on this merge.
 
 > **2026-12-18: destination weight before the rate conversion, the weight's own curve, platform-tagged goldens, release 0.4.0. Shipped as PR #47 (Kerem's OK 2026-12-18)**
 > Reviewer 1 of paper-lc-logistic (Transportmetrica B) showed the destination weight was applied after the rate conversion, so the weighted DLC probability depended on the evaluation rate (p = w = 0.5: 25.0% to 28.9% at 1 to 10 evaluations a second). Kerem (via Claudine): the paper plan's recommended option. Fixed: q = 1 - (1 - w p)^x (D-2026-12-18-1); `dlc_keeps_destination_k` and `_r0`, default None (D-2026-12-18-2); release 0.4.0 as 0.3.0 was (D-2026-12-18-3).

@@ -3,6 +3,12 @@
 > title and number. A version is a tagged odca-des release (a paper records the tag it ran on at submission). Unreleased work sits under `## Unreleased`
 > until a version is cut.
 
+## Unreleased
+- Golden: the copy of paper-lc-logistic's `models/mobil.py`, `models/gipps_lc.py` and
+  `models/neighbours.py` under `tests/golden/paper_lc_logistic/` is brought level with that
+  paper's main (its revision 3): the MOBIL and Gipps baselines gain a `destination_guard` switch,
+  default on, the old behaviour, so no golden moved (2026-12-19; the PR line is written at merge)
+
 ## 0.4.0 (tag `v0.4.0` on the merge of the release PR, D-2026-12-18-3)
 - PR #47: Destination weight before the rate conversion, platform-tagged goldens, release 0.4.0 (D-2026-12-18-1 to -4) (2026-12-18)
 

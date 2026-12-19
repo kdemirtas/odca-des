@@ -27,6 +27,9 @@ class GippsLaneChangeConfig(BaseLaneChangeConfig):
     b_safe: float = 4.0            # largest braking imposed on the new follower (m/s^2)
     min_gap: float = 1.0           # smallest acceptable gap, front or rear (cells)
     mlc_urgency_r0: float = 0.3    # a mandatory change is necessary once r <= r0 * n
+    # no discretionary change away from the destination lane once r <= r0 (n + 1)
+    # (D-2026-10-03-13); off in experiment E4 (`neighbours.leads_away_too_late`)
+    destination_guard: bool = True
     speed_threshold: float = 1.0   # speed advantage that makes a change desirable (cells/s)
 
 

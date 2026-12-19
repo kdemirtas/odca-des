@@ -35,6 +35,9 @@ class MobilLaneChangeConfig(BaseLaneChangeConfig):
     b_safe: float = 4.0            # largest braking imposed on the new follower (m/s^2)
     a_threshold: float = 0.2       # incentive threshold (m/s^2)
     mlc_urgency_r0: float = 0.3    # a mandatory change is forced once r <= r0 * n
+    # no discretionary change away from the destination lane once r <= r0 (n + 1)
+    # (D-2026-10-03-13); off in experiment E4 (`neighbours.leads_away_too_late`)
+    destination_guard: bool = True
     idm_v0: float = 5.2            # desired speed (cells/s)
     idm_headway: float = 1.5       # desired time headway (s)
     idm_a: float = 1.0             # maximum acceleration (m/s^2)

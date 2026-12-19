@@ -4,6 +4,7 @@
 > until a version is cut.
 
 ## Unreleased
+- PR #48: Sync the golden copy of paper-lc-logistic's model files: destination_guard switch, default on (2026-12-19)
 - Golden: the copy of paper-lc-logistic's `models/mobil.py`, `models/gipps_lc.py` and
   `models/neighbours.py` under `tests/golden/paper_lc_logistic/` is brought level with that
   paper's main (its revision 3): the MOBIL and Gipps baselines gain a `destination_guard` switch,
